@@ -48,7 +48,19 @@ Must use a hyphen first because otherwise it is an invalid range expression.
 
 Regular expression matching variable names.  Similar to FUNC_NAME_RE. Variables are far more restrictive.
 
-Leading characters can be A-Z, _, a-z. Secondary characters can be 0-9, =, A-Z, _, a-z
+Leading characters can be A-Z, _, a-z. Secondary characters can be 0-9, A-Z, _, a-z
+
+
+`FLAGS_RE`
+----------
+
+Regular expression matching any number of flags, as used by `declare`.
+
+
+`CR`
+----
+
+A carriage return, removed from the end of lines in files with CRLF.
 
 
 `uncomment()`

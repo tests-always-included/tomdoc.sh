@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 # vi: set ft=sh :
 
 test_description="Parse shell functions"
@@ -29,5 +29,10 @@ parse 'func()'
 parse 'func() {}'
 parse 'function func()'
 parse '	function	func	()	'
+parse 'function func {'
+parse 'function func'
+parse 'function func { :; }'
+parse 'function func # comment'
+parse 'function func ('
 
 test_done

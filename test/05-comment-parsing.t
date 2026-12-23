@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 # vi: set ft=sh :
 
 test_description="Comment parsing and detection"

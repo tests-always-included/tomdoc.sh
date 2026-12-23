@@ -5,3 +5,6 @@ disable=SC2016
 
 # This function is only defined later. Move the definition up.
 disable=SC2218
+
+# The generators are called through a variable.
+disable=SC2317,SC2329

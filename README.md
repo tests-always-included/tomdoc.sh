@@ -1,6 +1,8 @@
 tomdoc.sh
 =========
 
+[![Test](https://github.com/tests-always-included/tomdoc.sh/actions/workflows/test.yml/badge.svg)](https://github.com/tests-always-included/tomdoc.sh/actions/workflows/test.yml)
+
 tomdoc.sh will parse [TomDoc]'d shell scripts and generate pretty documentation
 from it.
 
@@ -30,22 +32,23 @@ test_debug() {
 }
 ```
 
-Passing the above to tomdoc.sh results in:
+Passing the above to `tomdoc.sh --markdown` results in:
 
 ```
-API_VERSION
------------
+`API_VERSION`
+-------------
 
 Public: Current API version in format "x.y.z".
 
-test_debug()
-------------
+
+`test_debug()`
+--------------
 
 Public: Execute commands in debug mode.
 
 Takes a single argument and evaluates it only when the test script is started with --debug. This is primarily meant for use during the development of test scripts.
 
-* `$1` - Commands to be executed.
+* $1 - Commands to be executed.
 
 Examples
 
@@ -55,7 +58,15 @@ Returns the exit code of the last command executed in debug mode or 0 otherwise.
 ```
 
 For maximum portability, tomdoc.sh was written in POSIX shell and only depends
-on ubiquitous Unix tools like `sed(1)` and `grep(1)`.
+on ubiquitous Unix tools like `sed(1)` and `grep(1)`. It documents these
+declarations when they directly follow a comment:
+
+* Functions: `name()`, `function name()` and `function name`.
+* Variables: `name=value`, `: ${name=value}`, `: ${name:=value}` and anything
+  declared with `export`, `readonly`, `declare` or `typeset`.
+
+Comment lines must start with `#` and a space. `# shellcheck` directives are
+skipped.
 
 The project was inspired by [tomdoc.rb].
 
@@ -65,7 +76,7 @@ Installation
 
 Installing tomdoc.sh is simple:
 
-    $ git clone git://github.com/tests-always-included/tomdoc.sh.git
+    $ git clone https://github.com/tests-always-included/tomdoc.sh.git
     $ cd tomdoc.sh
     $ make install
 
@@ -98,6 +109,9 @@ documented as "Public", "Internal", or "Deprecated".
 The `<shell-script>` operands are processed in command-line order. If
 `<shell-script>` is a single dash (-) or absent, tomdoc.sh reads from the
 standard input.
+
+The exit code is 1 when an option is not valid or when a file can not be read.
+The remaining files are still processed.
 
 For testing, you can run tomdoc.sh on itself:
 
@@ -135,6 +149,6 @@ Contact
 [COPYING]: ./test/COPYING
 [LICENSE]: ./LICENSE
 [Sharness]: https://github.com/mlafeldt/Sharness
-[TomDoc]: http://tomdoc.org
+[TomDoc]: https://tomdoc.org
 [fixtures]: ./test/fixtures
 [tomdoc.rb]: https://github.com/defunkt/tomdoc

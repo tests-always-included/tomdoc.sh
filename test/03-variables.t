@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 # vi: set ft=sh :
 
 test_description="Parse shell variables"
@@ -41,6 +41,14 @@ parse 'declare param=value'
 parse 'declare -r param=value'
 parse 'declare -ra param'
 parse 'typeset -anythingGoesHere param'
+parse 'declare -g -A param=value'
+parse 'declare -- param=value'
+parse 'readonly param=value'
+parse 'readonly -a param'
+
+parse 'param=value=other'
+parse 'export param=value=other'
+parse 'declare param=value=other'
 
 rm expect
 touch expect

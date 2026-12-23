@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck -x tomdoc.sh test/*.t
+
+  # Uses the sh and sed that come with each system. macOS has BSD sed.
+  system:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test TEST_OPTS=-v
+
+  # Uses Bash as sh, with BusyBox tools.
+  bash:
+    strategy:
+      fail-fast: false
+      matrix:
+        bash: ["3.2", "5.3"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: >-
+          docker run --rm -v "$PWD:/src:ro" bash:${{ matrix.bash }} sh -c '
+          apk add --quiet --no-progress git make &&
+          ln -s /usr/local/bin/bash /usr/local/bin/sh &&
+          cp -R /src /work && cd /work && make test SHELL_PATH=/usr/local/bin/sh TEST_OPTS=-v'

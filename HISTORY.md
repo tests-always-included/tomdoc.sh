@@ -1,11 +1,29 @@
 History
 =======
 
+0.1.11 (2026-12-23)
+-------------------
+
+* Uses `/usr/bin/env sh` to find the shell. See issue #18.
+* Documents functions declared as `function name` without parentheses, variables
+  declared with `readonly` and declarations with more than one flag, such as
+  `declare -g -A name`.
+* Fixed variable names when the value contains an equals sign. `a=b=c` was
+  documented as `a=b`.
+* Fixed files with CRLF line endings, where an empty comment line discarded
+  everything above it.
+* Fixed a missing last line when the file does not end with a newline.
+* The exit code is now 1 when a file can not be read.
+* An empty argument is now an error instead of an endless loop.
+* A comment at the end of one file no longer documents the first line of the
+  next file.
+* `make install` sets the right version from a clone without tags.
+* Markdown is generated faster.
+
 0.1.10 (2022-03-29)
 -------------------
 
 * Tracked changes in HISTORY.
-*
 
 0.1.9 (2021-11-15)
 ------------------

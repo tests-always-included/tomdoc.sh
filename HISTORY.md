@@ -1,6 +1,12 @@
 History
 =======
 
+0.1.12 (2026-12-23)
+-------------------
+
+* Install with bpm (`bpm install tomdoc`) or bpkg
+  (`bpkg install -g tests-always-included/tomdoc.sh`).
+
 0.1.11 (2026-12-23)
 -------------------
 

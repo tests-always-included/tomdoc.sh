@@ -74,7 +74,21 @@ The project was inspired by [tomdoc.rb].
 Installation
 ------------
 
-Installing tomdoc.sh is simple:
+With [bpm], the Bash package manager:
+
+    $ bpm install tomdoc
+
+This installs `tomdoc.sh` into `~/.bpm/.bin` (outside a bpm project), so add
+that folder to your `PATH`. Use `bpm install -g tomdoc` to install it for every
+user.
+
+With [bpkg]:
+
+    $ bpkg install -g tests-always-included/tomdoc.sh
+
+This installs `tomdoc.sh` into `~/.local/bin`, or `/usr/local/bin` as root.
+
+From a clone:
 
     $ git clone https://github.com/tests-always-included/tomdoc.sh.git
     $ cd tomdoc.sh
@@ -150,5 +164,7 @@ Contact
 [LICENSE]: ./LICENSE
 [Sharness]: https://github.com/mlafeldt/Sharness
 [TomDoc]: https://tomdoc.org
+[bpkg]: https://github.com/bpkg/bpkg
+[bpm]: https://github.com/bpm-rocks/bpm
 [fixtures]: ./test/fixtures
 [tomdoc.rb]: https://github.com/defunkt/tomdoc

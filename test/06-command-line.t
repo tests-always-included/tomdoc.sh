@@ -118,4 +118,12 @@ test_expect_success "The version is installed without git tags" "
     test_cmp expect result
 "
 
+test_expect_success "The package files have the same version" "
+    tomdoc.sh --version | sed 's/.* //' >expect &&
+    sed -n 's/^version=//p' '$SHARNESS_BUILD_DIRECTORY/bpm.ini' >result &&
+    test_cmp expect result &&
+    sed -n 's/.*\"version\": \"\(.*\)\".*/\1/p' '$SHARNESS_BUILD_DIRECTORY/bpkg.json' >result &&
+    test_cmp expect result
+"
+
 test_done

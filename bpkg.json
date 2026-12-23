@@ -1,0 +1,10 @@
+{
+  "name": "tomdoc.sh",
+  "version": "0.1.12",
+  "description": "Generate documentation from TomDoc comments in shell scripts.",
+  "license": "MIT",
+  "repo": "tests-always-included/tomdoc.sh",
+  "scripts": [ "tomdoc.sh" ],
+  "files": [ "LICENSE" ],
+  "install": "install -m 755 tomdoc.sh $PREFIX/bin/tomdoc.sh"
+}

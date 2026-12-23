@@ -163,7 +163,7 @@ Contact
 [COPYING]: ./test/COPYING
 [LICENSE]: ./LICENSE
 [Sharness]: https://github.com/mlafeldt/Sharness
-[TomDoc]: https://tomdoc.org
+[TomDoc]: http://tomdoc.org
 [bpkg]: https://github.com/bpkg/bpkg
 [bpm]: https://github.com/bpm-rocks/bpm
 [fixtures]: ./test/fixtures
